@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unrestricted Grammar - Chomsky Type 0</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax CDN for Perfect Math & Symbol Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        butter: '#FFFBE6',
+                        butterDark: '#FCEAB8',
+                        blush: '#FFD1DC',
+                        blushDark: '#FFB6C1',
+                        roseAccent: '#E07A93',
+                        darkText: '#2D3748',
+                        cardBg: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFBE6;
+            color: #2D3748;
+        }
+        .custom-shadow {
+            box-shadow: 0 12px 30px -5px rgba(224, 122, 147, 0.18), 0 8px 10px -6px rgba(224, 122, 147, 0.1);
+        }
+        /* Smooth transition for interactive components */
+        .transition-all-custom {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-butter min-h-screen flex flex-col justify-between selection:bg-blush selection:text-darkText">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-butter/90 backdrop-blur-md border-b border-blush/60 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-2xl bg-blush flex items-center justify-center text-roseAccent font-bold text-xl shadow-inner">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base md:text-lg text-darkText tracking-tight">Unrestricted Grammar</h1>
+                    <p class="text-xs text-gray-500 font-medium">Chomsky Hierarchy Type 0</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-semibold text-gray-600">
+                <a href="#apa-itu" class="hover:text-roseAccent transition">Definisi</a>
+                <a href="#perbandingan" class="hover:text-roseAccent transition">Hirarki Chomsky</a>
+                <a href="#produksi" class="hover:text-roseAccent transition">Production Rule</a>
+                <a href="#mesin" class="hover:text-roseAccent transition">Mesin Turing</a>
+                <a href="#video" class="hover:text-roseAccent transition">Video</a>
+                <a href="#kuis" class="hover:text-roseAccent transition bg-blush px-3.5 py-1.5 rounded-full text-darkText shadow-sm">Kuis Interaktif</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-16 flex-grow w-full">
+
+        <!-- Hero Section -->
+        <section class="text-center space-y-6 pt-6">
+            <div class="inline-flex items-center space-x-2 bg-blush/60 text-roseAccent px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-sm">
+                <i class="fa-solid fa-sparkles"></i> <span>Teori Bahasa & Automata</span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-darkText tracking-tight">
+                Mengenal <span class="text-roseAccent underline decoration-blush decoration-wavy decoration-2">Unrestricted Grammar</span>
+            </h2>
+            <p class="max-w-2xl mx-auto text-gray-600 text-base md:text-lg leading-relaxed">
+                Jelajahi puncak hirarki tata bahasa Chomsky (Type 0) yang paling fleksibel dan kuat dalam ilmu komputer teoretis, lengkap dengan simulasi dan kuis interaktif.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+                <a href="#apa-itu" class="bg-roseAccent text-white px-6 py-3 rounded-2xl font-semibold shadow-lg hover:bg-roseAccent/90 transition transform hover:-translate-y-0.5 flex items-center">
+                    Mulai Belajar <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+                <a href="#kuis" class="bg-blush text-darkText px-6 py-3 rounded-2xl font-semibold shadow-sm hover:bg-blushDark transition transform hover:-translate-y-0.5 flex items-center">
+                    Langsung ke Kuis <i class="fa-solid fa-gamepad ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 1: Apa itu Unrestricted Grammar? -->
+        <section id="apa-itu" class="bg-cardBg rounded-3xl p-6 md:p-10 custom-shadow border border-blush/30 space-y-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-butterDark rounded-2xl flex items-center justify-center text-roseAccent text-xl font-bold">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-roseAccent uppercase tracking-wider">Bagian 01</span>
+                    <h3 class="text-2xl font-bold text-darkText">Apa itu Unrestricted Grammar?</h3>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 items-center">
+                <div class="space-y-4 text-gray-600 text-sm md:text-base leading-relaxed">
+                    <p>
+                        <strong>Unrestricted Grammar</strong> (Tata Bahasa Tanpa Batasan) adalah jenis tata bahasa formal yang paling umum dan kuat di dalam <strong>Hirarki Chomsky</strong>, yang diklasifikasikan sebagai <span class="font-semibold text-darkText">Type 0</span>.
+                    </p>
+                    <p>
+                        Disebut "tanpa batasan" karena production rule atau aturan produksinya tidak memiliki batasan ketat pada sisi kiri ($\alpha$) maupun sisi kanan ($\beta$). Simbol variabel dapat diubah menjadi kombinasi simbol terminal atau variabel lain tanpa syarat panjang atau konteks tertentu.
+                    </p>
+                    <div class="bg-butter p-4 rounded-2xl border border-blush/50 text-xs md:text-sm font-medium text-darkText">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i> <strong>Fakta Unik:</strong> Bahasa yang dihasilkan oleh unrestricted grammar setara dengan bahasa yang dapat dikenali oleh Mesin Turing (Turing-recognizable / recursively enumerable languages).
+                    </div>
+                </div>
+                <!-- Interactive Toggle Box -->
+                <div class="bg-butter/60 p-6 rounded-2xl border border-blush flex flex-col justify-between space-y-4">
+                    <h4 class="font-semibold text-darkText text-sm flex items-center">
+                        <i class="fa-solid fa-hand-pointer mr-2 text-roseAccent"></i> Klik untuk Melihat Karakteristik Utama:
+                    </h4>
+                    <div class="space-y-3">
+                        <div>
+                            <button onclick="toggleCardInfo('info1')" class="w-full text-left bg-white p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/30 transition flex justify-between items-center shadow-sm">
+                                <span>1. Tanpa Pembatasan Panjang Sisi Kiri</span>
+                                <i id="icon-info1" class="fa-solid fa-chevron-down text-roseAccent text-xs transition-transform"></i>
+                            </button>
+                            <div id="info1" class="hidden text-xs text-gray-600 p-3 mt-1 bg-white/80 rounded-xl border border-dashed border-blush">
+                                Sisi kiri aturan produksi ($\alpha$) boleh terdiri dari gabungan variabel dan terminal, tidak seperti Context-Free yang diwajibkan berupa satu variabel tunggal.
+                            </div>
+                        </div>
+
+                        <div>
+                            <button onclick="toggleCardInfo('info2')" class="w-full text-left bg-white p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/30 transition flex justify-between items-center shadow-sm">
+                                <span>2. Kekuatan Komputasi Penuh (Turing Complete)</span>
+                                <i id="icon-info2" class="fa-solid fa-chevron-down text-roseAccent text-xs transition-transform"></i>
+                            </button>
+                            <div id="info2" class="hidden text-xs text-gray-600 p-3 mt-1 bg-white/80 rounded-xl border border-dashed border-blush">
+                                Mampu merepresentasikan setiap fungsi komputasi algoritma yang dapat dihitung di dunia nyata.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Perbedaan dengan 3 Tata Bahasa Lainnya (Chomsky Classification) -->
+        <section id="perbedaan" class="bg-cardBg rounded-3xl p-6 md:p-10 custom-shadow border border-blush/30 space-y-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-butterDark rounded-2xl flex items-center justify-center text-roseAccent text-xl font-bold">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-roseAccent uppercase tracking-wider">Bagian 02</span>
+                    <h3 class="text-2xl font-bold text-darkText">Hirarki Chomsky & Perbedaannya</h3>
+                </div>
+            </div>
+            <p class="text-sm text-gray-600">
+                Klik pada setiap kartu di bawah untuk menjelajahi perbandingan mendetail dari 4 level hirarki Chomsky mulai dari Type 3 hingga Type 0.
+            </p>
+
+            <!-- Interactive Cards for Chomsky Levels -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Type 3 -->
+                <div onclick="selectChomsky(3)" id="card-type3" class="cursor-pointer bg-butter/40 border-2 border-blush/40 p-5 rounded-2xl transition hover:shadow-md space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase bg-blush text-darkText px-2.5 py-1 rounded-lg">Type 3</span>
+                        <i class="fa-solid fa-circle-check text-roseAccent"></i>
+                    </div>
+                    <h4 class="font-bold text-darkText text-base">Regular Grammar</h4>
+                    <p class="text-xs text-gray-500">Paling sederhana, menggunakan Finite Automata.</p>
+                </div>
+
+                <!-- Type 2 -->
+                <div onclick="selectChomsky(2)" id="card-type2" class="cursor-pointer bg-butter/40 border-2 border-blush/40 p-5 rounded-2xl transition hover:shadow-md space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase bg-blush text-darkText px-2.5 py-1 rounded-lg">Type 2</span>
+                        <i class="fa-solid fa-circle-check text-roseAccent"></i>
+                    </div>
+                    <h4 class="font-bold text-darkText text-base">Context-Free</h4>
+                    <p class="text-xs text-gray-500">Satu variabel di kiri, dikenali Pushdown Automata.</p>
+                </div>
+
+                <!-- Type 1 -->
+                <div onclick="selectChomsky(1)" id="card-type1" class="cursor-pointer bg-butter/40 border-2 border-blush/40 p-5 rounded-2xl transition hover:shadow-md space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase bg-blush text-darkText px-2.5 py-1 rounded-lg">Type 1</span>
+                        <i class="fa-solid fa-circle-check text-roseAccent"></i>
+                    </div>
+                    <h4 class="font-bold text-darkText text-base">Context-Sensitive</h4>
+                    <p class="text-xs text-gray-500">Panjang sisi kiri $\le$ kanan, Linear Bounded Automata.</p>
+                </div>
+
+                <!-- Type 0 (Selected by default) -->
+                <div onclick="selectChomsky(0)" id="card-type0" class="cursor-pointer bg-blush/40 border-2 border-roseAccent p-5 rounded-2xl transition hover:shadow-md space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase bg-roseAccent text-white px-2.5 py-1 rounded-lg">Type 0</span>
+                        <i class="fa-solid fa-star text-roseAccent"></i>
+                    </div>
+                    <h4 class="font-bold text-darkText text-base">Unrestricted</h4>
+                    <p class="text-xs text-gray-600">Tanpa batasan sama sekali, Mesin Turing.</p>
+                </div>
+            </div>
+
+            <!-- Dynamic Detail Box -->
+            <div id="chomsky-detail-box" class="bg-butter p-6 rounded-2xl border border-blush/60 space-y-3">
+                <h4 id="detail-title" class="font-bold text-darkText text-lg flex items-center">
+                    <i class="fa-solid fa-circle-info mr-2 text-roseAccent"></i> Type 0: Unrestricted Grammar (Fokus Utama)
+                </h4>
+                <p id="detail-desc" class="text-sm text-gray-600 leading-relaxed">
+                    Aturan produksi bebas dari segala pembatasan. Bentuk umumnya $\alpha \to \beta$ di mana $\alpha$ dan $\beta$ adalah string simbol terminal dan variabel, asalkan $\alpha$ tidak kosong ($\alpha \neq \varepsilon$). Mesin pengenalnya adalah Mesin Turing.
+                </p>
+            </div>
+
+            <!-- Table Comparison for Quick Overview -->
+            <div class="overflow-x-auto pt-4">
+                <table class="w-full text-left border-collapse text-xs md:text-sm">
+                    <thead>
+                        <tr class="bg-butter border-b border-blush text-darkText">
+                            <th class="p-3 font-bold rounded-l-xl">Level</th>
+                            <th class="p-3 font-bold">Grammar</th>
+                            <th class="p-3 font-bold">Aturan Produksi</th>
+                            <th class="p-3 font-bold rounded-r-xl">Mesin Automata</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-blush/30 text-gray-600">
+                        <tr class="hover:bg-butter/30 transition">
+                            <td class="p-3 font-semibold text-darkText">Type 3</td>
+                            <td class="p-3">Regular</td>
+                            <td class="p-3 font-mono">$A \to aB$ atau $A \to a$</td>
+                            <td class="p-3">Finite Automata (FA)</td>
+                        </tr>
+                        <tr class="hover:bg-butter/30 transition">
+                            <td class="p-3 font-semibold text-darkText">Type 2</td>
+                            <td class="p-3">Context-Free</td>
+                            <td class="p-3 font-mono">$A \to \gamma$ ($|A|=1$)</td>
+                            <td class="p-3">Pushdown Automata (PDA)</td>
+                        </tr>
+                        <tr class="hover:bg-butter/30 transition">
+                            <td class="p-3 font-semibold text-darkText">Type 1</td>
+                            <td class="p-3">Context-Sensitive</td>
+                            <td class="p-3 font-mono">$|\alpha| \le |\beta|$</td>
+                            <td class="p-3">Linear Bounded Automata</td>
+                        </tr>
+                        <tr class="bg-blush/20 font-semibold text-darkText">
+                            <td class="p-3 rounded-l-xl">Type 0</td>
+                            <td class="p-3">Unrestricted</td>
+                            <td class="p-3 font-mono">$\alpha \to \beta$ (Tanpa Batas)</td>
+                            <td class="p-3 rounded-r-xl text-roseAccent">Mesin Turing (Turing Machine)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 3: Cara Kerja Production Rule -->
+        <section id="produksi" class="bg-cardBg rounded-3xl p-6 md:p-10 custom-shadow border border-blush/30 space-y-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-butterDark rounded-2xl flex items-center justify-center text-roseAccent text-xl font-bold">
+                    <i class="fa-solid fa-code-branch"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-roseAccent uppercase tracking-wider">Bagian 03</span>
+                    <h3 class="text-2xl font-bold text-darkText">Bagaimana Production Rule ($\alpha \to \beta$) Bekerja?</h3>
+                </div>
+            </div>
+            <p class="text-sm text-gray-600">
+                Aturan produksi menentukan bagaimana sebuah string dapat diturunkan atau diubah menjadi string lain. Pada Unrestricted Grammar, aturannya ditulis sebagai:
+            </p>
+            <div class="bg-butter p-6 rounded-2xl border border-blush text-center space-y-2">
+                <span class="text-2xl md:text-3xl font-extrabold text-roseAccent tracking-wide block">$\alpha \to \beta$</span>
+                <p class="text-xs md:text-sm text-gray-600">Di mana $\alpha$ mengandung sekurang-kurangnya satu simbol variabel (non-terminal) dan $\beta$ dapat berupa string apa saja, termasuk string kosong ($\varepsilon$).</p>
+            </div>
+
+            <!-- Interactive Simulation Box -->
+            <div class="bg-white p-6 rounded-2xl border border-blush/50 space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <h4 class="font-semibold text-darkText text-sm flex items-center">
+                        <i class="fa-solid fa-play mr-2 text-roseAccent"></i> Simulasi Langkah Penurunan (Derivation Step)
+                    </h4>
+                    <span class="text-xs bg-blush/60 px-3 py-1 rounded-full font-medium text-darkText" id="sim-step-badge">Langkah 0 dari 3</span>
+                </div>
+                <p class="text-xs text-gray-500">Klik tombol di bawah untuk melihat proses transformasi string secara interaktif:</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-butter/50 p-4 rounded-xl border border-blush/40">
+                    <div id="sim-step-text" class="text-sm font-mono font-bold text-darkText">
+                        $S$ (Simbol Awal)
+                    </div>
+                    <div class="flex space-x-2 w-full sm:w-auto">
+                        <button onclick="prevSimulationStep()" class="flex-1 sm:flex-none bg-white border border-blush text-darkText px-4 py-2 rounded-xl text-xs font-semibold shadow-sm hover:bg-blush/30 transition">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                        </button>
+                        <button onclick="nextSimulationStep()" class="flex-1 sm:flex-none bg-roseAccent text-white px-4 py-2 rounded-xl text-xs font-semibold shadow hover:bg-roseAccent/90 transition">
+                            Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="sim-desc" class="text-xs text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-100 leading-relaxed">
+                    Mulai dari simbol variabel awal $S$. Tekan tombol "Lanjut" untuk melihat aksi aturan produksi tanpa batas.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Mesin Automata (Turing Machine) -->
+        <section id="mesin" class="bg-cardBg rounded-3xl p-6 md:p-10 custom-shadow border border-blush/30 space-y-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-butterDark rounded-2xl flex items-center justify-center text-roseAccent text-xl font-bold">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-roseAccent uppercase tracking-wider">Bagian 04</span>
+                    <h3 class="text-2xl font-bold text-darkText">Mesin Automata: Mesin Turing</h3>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 items-center">
+                <div class="space-y-4 text-gray-600 text-sm md:text-base leading-relaxed">
+                    <p>
+                        Setiap hirarki tata bahasa Chomsky memiliki pasangan mesin otomata (logika komputasi) yang mengenalinya. Untuk <strong>Unrestricted Grammar (Type 0)</strong>, mesin pengenalnya adalah <strong>Mesin Turing (Turing Machine)</strong>.
+                    </p>
+                    <p>
+                        Mesin Turing diciptakan oleh Alan Turing pada tahun 1936. Model komputasi abstrak ini menggunakan pita tak berhingga yang berfungsi sebagai memori baca dan tulis, serta kepala baca-tulis (head) yang bergerak fleksibel ke kiri atau ke kanan.
+                    </p>
+                </div>
+                <!-- Interactive Machine Feature Card -->
+                <div class="bg-butter p-6 rounded-2xl border border-blush space-y-4 shadow-sm">
+                    <h4 class="font-bold text-darkText text-sm flex items-center">
+                        <i class="fa-solid fa-cogs mr-2 text-roseAccent"></i> Komponen Utama Mesin Turing:
+                    </h4>
+                    <ul class="space-y-2 text-xs text-gray-600">
+                        <li class="bg-white p-3 rounded-xl border border-blush/50 flex items-center space-x-2">
+                            <i class="fa-solid fa-tape text-roseAccent text-sm"></i>
+                            <span><strong>Pita (Tape):</strong> Terbagi menjadi sel-sel memori dengan kapasitas tak terbatas.</span>
+                        </li>
+                        <li class="bg-white p-3 rounded-xl border border-blush/50 flex items-center space-x-2">
+                            <i class="fa-solid fa-pen-nib text-roseAccent text-sm"></i>
+                            <span><strong>Read/Write Head:</strong> Membaca, menulis simbol, dan bergeser (Kiri/Kanan).</span>
+                        </li>
+                        <li class="bg-white p-3 rounded-xl border border-blush/50 flex items-center space-x-2">
+                            <i class="fa-solid fa-brain text-roseAccent text-sm"></i>
+                            <span><strong>Finite Control:</strong> Mengatur transisi status internal berdasarkan simbol yang dibaca.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Video Pembelajaran YouTube -->
+        <section id="video" class="bg-cardBg rounded-3xl p-6 md:p-10 custom-shadow border border-blush/30 space-y-6 text-center">
+            <div class="flex items-center justify-center space-x-4">
+                <div class="w-12 h-12 bg-butterDark rounded-2xl flex items-center justify-center text-roseAccent text-xl font-bold">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+                <div class="text-left">
+                    <span class="text-xs font-bold text-roseAccent uppercase tracking-wider">Bagian 05</span>
+                    <h3 class="text-2xl font-bold text-darkText">Video Pembelajaran Materi</h3>
+                </div>
+            </div>
+            <p class="text-sm text-gray-600 max-w-xl mx-auto">
+                Untuk memperkaya pemahaman Anda mengenai Unrestricted Grammar, silakan tonton video penjelasan melalui tautan resmi di bawah ini:
+            </p>
+
+            <!-- Video Card & Direct Link -->
+            <div class="max-w-2xl mx-auto bg-butter/60 border border-blush rounded-3xl p-6 space-y-4 shadow-sm">
+                <div class="aspect-video w-full rounded-2xl overflow-hidden shadow-md bg-black">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/i0XKFiNuwws" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                    <span class="text-xs text-gray-600 font-medium">Buka langsung di aplikasi YouTube jika mengalami kendala pemutaran.</span>
+                    <a href="https://youtu.be/i0XKFiNuwws" target="_blank" class="bg-roseAccent text-white px-5 py-2.5 rounded-2xl text-xs font-semibold shadow hover:bg-roseAccent/90 transition flex items-center">
+                        <i class="fa-brands fa-youtube mr-2 text-sm"></i> Buka Link YouTube <i class="fa-solid fa-external-link ml-1.5 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Kuis Interaktif -->
+        <section id="kuis" class="bg-cardBg rounded-3xl p-6 md:p-10 custom-shadow border border-blush/30 space-y-8">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-butterDark rounded-2xl flex items-center justify-center text-roseAccent text-xl font-bold">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold text-roseAccent uppercase tracking-wider">Bagian 06</span>
+                    <h3 class="text-2xl font-bold text-darkText">Kuis Interaktif Unrestricted Grammar</h3>
+                </div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="space-y-6">
+                <!-- Question 1 -->
+                <div class="quiz-question bg-butter/50 p-6 rounded-2xl border border-blush/60 space-y-4" data-q="1">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase bg-blush text-darkText px-3 py-1 rounded-full">Soal 1 dari 4</span>
+                        <span class="text-xs text-gray-500 font-semibold">Teori Chomsky</span>
+                    </div>
+                    <h4 class="font-bold text-darkText text-base">
+                        Di dalam Hirarki Chomsky, Unrestricted Grammar berada pada level nomor berapa?
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="checkAnswer(1, 3, this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            A. Type 3
+                        </button>
+                        <button onclick="checkAnswer(1, 2, this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            B. Type 2
+                        </button>
+                        <button onclick="checkAnswer(1, 1, this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            C. Type 1
+                        </button>
+                        <button onclick="checkAnswer(1, 0, this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            D. Type 0 (Unrestricted)
+                        </button>
+                    </div>
+                    <div id="feedback-1" class="hidden text-xs p-3.5 rounded-xl font-medium"></div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-question bg-butter/50 p-6 rounded-2xl border border-blush/60 space-y-4" data-q="2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase bg-blush text-darkText px-3 py-1 rounded-full">Soal 2 dari 4</span>
+                        <span class="text-xs text-gray-500 font-semibold">Mesin Automata</span>
+                    </div>
+                    <h4 class="font-bold text-darkText text-base">
+                        Mesin automata apakah yang digunakan untuk mengenali bahasa yang dihasilkan oleh Unrestricted Grammar?
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="checkAnswer(2, 'dfa', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            A. Finite Automata (DFA/NFA)
+                        </button>
+                        <button onclick="checkAnswer(2, 'pda', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            B. Pushdown Automata (PDA)
+                        </button>
+                        <button onclick="checkAnswer(2, 'turing', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            C. Mesin Turing (Turing Machine)
+                        </button>
+                        <button onclick="checkAnswer(2, 'lba', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            D. Linear Bounded Automata
+                        </button>
+                    </div>
+                    <div id="feedback-2" class="hidden text-xs p-3.5 rounded-xl font-medium"></div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-question bg-butter/50 p-6 rounded-2xl border border-blush/60 space-y-4" data-q="3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase bg-blush text-darkText px-3 py-1 rounded-full">Soal 3 dari 4</span>
+                        <span class="text-xs text-gray-500 font-semibold">Aturan Produksi</span>
+                    </div>
+                    <h4 class="font-bold text-darkText text-base">
+                        Bagaimana bentuk umum aturan produksi ($\alpha \to \beta$) pada Unrestricted Grammar?
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="checkAnswer(3, 'any', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            A. $\alpha$ dan $\beta$ bebas tanpa pembatasan ketat panjang string
+                        </button>
+                        <button onclick="checkAnswer(3, 'len', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            B. Panjang $\alpha$ harus selalu lebih besar atau sama dengan $\beta$
+                        </button>
+                        <button onclick="checkAnswer(3, 'single', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            C. $\alpha$ harus berupa tepat satu simbol variabel tunggal
+                        </button>
+                        <button onclick="checkAnswer(3, 'none', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            D. Sisi kanan $\beta$ hanya boleh berupa simbol terminal saja
+                        </button>
+                    </div>
+                    <div id="feedback-3" class="hidden text-xs p-3.5 rounded-xl font-medium"></div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="quiz-question bg-butter/50 p-6 rounded-2xl border border-blush/60 space-y-4" data-q="4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase bg-blush text-darkText px-3 py-1 rounded-full">Soal 4 dari 4</span>
+                        <span class="text-xs text-gray-500 font-semibold">Karakteristik</span>
+                    </div>
+                    <h4 class="font-bold text-darkText text-base">
+                        Manakah pernyataan yang paling tepat mengenai kekuatan komputasi Unrestricted Grammar?
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="checkAnswer(4, 'limited', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            A. Sangat terbatas dan hanya bisa mengenali bahasa sederhana
+                        </button>
+                        <button onclick="checkAnswer(4, 'turing', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            B. Setara dengan kekuatan komputasi Mesin Turing (Turing Complete)
+                        </button>
+                        <button onclick="checkAnswer(4, 'deterministic', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            C. Selalu bersifat deterministik dan berjalan dalam waktu linear
+                        </button>
+                        <button onclick="checkAnswer(4, 'regular', this)" class="option-btn bg-white text-left p-3.5 rounded-xl border border-blush/60 text-xs font-semibold text-darkText hover:bg-blush/40 transition">
+                            D. Sama persis dengan Regular Grammar
+                        </button>
+                    </div>
+                    <div id="feedback-4" class="hidden text-xs p-3.5 rounded-xl font-medium"></div>
+                </div>
+
+                <!-- Score Board Summary Box -->
+                <div id="score-card" class="hidden bg-blush/60 p-6 rounded-2xl text-center space-y-4 border border-roseAccent">
+                    <h4 class="font-extrabold text-darkText text-xl" id="score-title">Skor Kuis Anda: 0 / 4</h4>
+                    <p class="text-xs md:text-sm text-gray-700" id="score-desc">Hebat! Anda telah menyelesaikan seluruh pertanyaan kuis mengenai Unrestricted Grammar.</p>
+                    <button onclick="resetQuiz()" class="bg-roseAccent text-white px-6 py-2.5 rounded-xl text-xs font-semibold shadow hover:bg-roseAccent/90 transition">
+                        Ulangi Kuis <i class="fa-solid fa-rotate-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-butterDark/60 border-t border-blush/60 py-8 mt-16 text-center text-xs text-gray-500">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p class="font-semibold text-darkText">Materi Teori Bahasa dan Automata • Unrestricted Grammar (Type 0)</p>
+            <p>Didesain dengan palet Butter Yellow & Blush Petal untuk pengalaman belajar interaktif.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Toggle info helper in Section 1 with smooth arrow rotation
+        function toggleCardInfo(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById(`icon-${id}`);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                el.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Chomsky Classification Details Data
+        const chomskyData = {
+            3: {
+                title: "Type 3: Regular Grammar",
+                desc: "Aturan produksi sangat dibatasi (misal: $A \\to aB$ atau $A \\to a$). Digunakan untuk mengenali pola leksikal sederhana dan diproses menggunakan Finite Automata (DFA/NFA)."
+            },
+            2: {
+                title: "Type 2: Context-Free Grammar",
+                desc: "Sisi kiri produksi harus berupa satu variabel tunggal (misal: $A \\to \\gamma$). Banyak digunakan untuk mendefinisikan struktur sintaksis bahasa pemrograman. Dikenali oleh Pushdown Automata."
+            },
+            1: {
+                title: "Type 1: Context-Sensitive Grammar",
+                desc: "Panjang string sisi kiri harus lebih kecil atau sama dengan sisi kanan ($|\\alpha| \\le |\\beta|$). Memerlukan konteks di sekitarnya. Dikenali oleh Linear Bounded Automata."
+            },
+            0: {
+                title: "Type 0: Unrestricted Grammar (Fokus Utama)",
+                desc: "Aturan produksi bebas dari segala pembatasan. Bentuk umumnya $\\alpha \\to \\beta$. Memiliki kemampuan komputasi setara dengan Mesin Turing (Turing Complete)."
+            }
+        };
+
+        function selectChomsky(typeNum) {
+            for (let i = 0; i <= 3; i++) {
+                const card = document.getElementById(`card-type${i}`);
+                if (i === typeNum) {
+                    card.className = "cursor-pointer bg-blush/40 border-2 border-roseAccent p-5 rounded-2xl transition hover:shadow-md space-y-2";
+                } else {
+                    card.className = "cursor-pointer bg-butter/40 border-2 border-blush/40 p-5 rounded-2xl transition hover:shadow-md space-y-2";
+                }
+            }
+
+            const data = chomskyData[typeNum];
+            document.getElementById('detail-title').innerHTML = `<i class="fa-solid fa-circle-info mr-2 text-roseAccent"></i> ${data.title}`;
+            document.getElementById('detail-desc').innerHTML = data.desc;
+            
+            // Re-render MathJax content if loaded
+            if (window.MathJax && window.MathJax.typeset) {
+                window.MathJax.typeset();
+            }
+        }
+
+        // Production Rule Simulation Steps
+        let simStep = 0;
+        const simulationSteps = [
+            { 
+                text: "$S$", 
+                badge: "Langkah 0 dari 3",
+                desc: "Mulai dari simbol variabel awal $S$." 
+            },
+            { 
+                text: "$S \\to ABa$", 
+                badge: "Langkah 1 dari 3",
+                desc: "Menerapkan aturan produksi mengubah $S$ menjadi string $ABa$ (mengandung variabel $A$ dan $B$)." 
+            },
+            { 
+                text: "$BA \\to bC$", 
+                badge: "Langkah 2 dari 3",
+                desc: "Kaidah bebas (unrestricted) memungkinkan dua simbol variabel berdampingan ($BA$) diubah sekaligus menjadi $bC$." 
+            },
+            { 
+                text: "$C \\to c \\implies Abc$", 
+                badge: "Langkah 3 dari 3",
+                desc: "Mengubah variabel $C$ menjadi terminal $c$ sehingga membentuk string final yang valid." 
+            }
+        ];
+
+        function nextSimulationStep() {
+            simStep = (simStep + 1) % simulationSteps.length;
+            updateSimulationDisplay();
+        }
+
+        function prevSimulationStep() {
+            simStep = (simStep - 1 + simulationSteps.length) % simulationSteps.length;
+            updateSimulationDisplay();
+        }
+
+        function updateSimulationDisplay() {
+            const current = simulationSteps[simStep];
+            document.getElementById('sim-step-text').innerHTML = current.text;
+            document.getElementById('sim-step-badge').innerText = current.badge;
+            document.getElementById('sim-desc').innerHTML = current.desc;
+
+            if (window.MathJax && window.MathJax.typeset) {
+                window.MathJax.typeset();
+            }
+        }
+
+        // Quiz State & Logic
+        const answers = {
+            1: 0,
+            2: 'turing',
+            3: 'any',
+            4: 'turing'
+        };
+
+        const explanations = {
+            1: "Benar! Unrestricted Grammar berada pada hirarki paling puncak yaitu Type 0 di dalam Klasifikasi Chomsky.",
+            2: "Benar! Mesin Turing (Turing Machine) adalah model automata teoretis yang berpasangan dengan Unrestricted Grammar.",
+            3: "Benar! Aturan produksi Unrestricted Grammar berbentuk alpha -> beta tanpa pembatasan ketat panjang string.",
+            4: "Benar! Unrestricted Grammar setara dengan kemampuan komputasi Mesin Turing secara penuh (Turing Complete)."
+        };
+
+        let userAnswers = {};
+        let score = 0;
+
+        function checkAnswer(questionNum, chosenValue, btnElement) {
+            userAnswers[questionNum] = chosenValue;
+
+            const parentContainer = btnElement.parentElement;
+            const buttons = parentContainer.getElementsByClassName('option-btn');
+            for (let b of buttons) {
+                b.classList.remove('bg-blush', 'border-roseAccent', 'font-bold');
+            }
+            btnElement.classList.add('bg-blush', 'border-roseAccent', 'font-bold');
+
+            const feedbackEl = document.getElementById(`feedback-${questionNum}`);
+            feedbackEl.classList.remove('hidden');
+
+            const isCorrect = (chosenValue === answers[questionNum]);
+            if (isCorrect) {
+                feedbackEl.className = "text-xs p-3.5 rounded-xl font-medium bg-emerald-100 text-emerald-800 border border-emerald-200";
+                feedbackEl.innerHTML = `<i class="fa-solid fa-check mr-1.5"></i> <strong>Benar!</strong> ${explanations[questionNum]}`;
+            } else {
+                feedbackEl.className = "text-xs p-3.5 rounded-xl font-medium bg-rose-100 text-rose-800 border border-rose-200";
+                feedbackEl.innerHTML = `<i class="fa-solid fa-xmark mr-1.5"></i> <strong>Kurang tepat.</strong> Silakan tinjau kembali materi di atas.`;
+            }
+
+            if (window.MathJax && window.MathJax.typeset) {
+                window.MathJax.typeset();
+            }
+
+            if (Object.keys(userAnswers).length === 4) {
+                calculateScore();
+            }
+        }
+
+        function calculateScore() {
+            score = 0;
+            for (let q in answers) {
+                if (userAnswers[q] === answers[q]) {
+                    score++;
+                }
+            }
+            const scoreCard = document.getElementById('score-card');
+            scoreCard.classList.remove('hidden');
+            document.getElementById('score-title').innerText = `Skor Kuis Anda: ${score} / 4`;
+            
+            let message = "Luar biasa! Anda memahami materi Unrestricted Grammar dengan sangat sempurna.";
+            if (score < 4) {
+                message = "Kerja bagus! Pelajari kembali beberapa sub-materi di atas untuk meraih skor sempurna 4/4.";
+            }
+            document.getElementById('score-desc').innerText = message;
+
+            scoreCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            score = 0;
+            document.getElementById('score-card').classList.add('hidden');
+            for (let i = 1; i <= 4; i++) {
+                const feedbackEl = document.getElementById(`feedback-${i}`);
+                feedbackEl.classList.add('hidden');
+                const qDiv = document.querySelector(`[data-q="${i}"]`);
+                const buttons = qDiv.getElementsByClassName('option-btn');
+                for (let b of buttons) {
+                    b.classList.remove('bg-blush', 'border-roseAccent', 'font-bold');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
